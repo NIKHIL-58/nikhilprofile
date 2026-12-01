@@ -94,3 +94,13 @@ html[data-theme="light"]{--bg:#f7f9fc;--bg-elevated:#fff;--bg-soft:#eef3f8;--sur
 .form-status.success{color:#70e1c2}
 .form-status.error{color:#ff9e9e}
 .art-echotale .project-number,.art-smarthire .project-number{color:#30445d}
+
+.project-card.project-brief .project-content {
+  height: 100%;
+  min-height: 0;
+}
+
+.project-brief .project-link {
+  padding-top: 24px;
+  align-self: flex-start;
+}
