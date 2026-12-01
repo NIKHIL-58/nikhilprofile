@@ -73,7 +73,7 @@ const submitButton = contactForm.querySelector('button[type="submit"]');
 contactForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const payload = Object.fromEntries(new FormData(contactForm));
-  payload._replyto = payload.email;
+  if (payload.botcheck) return;
   submitButton.disabled = true;
   emailDraft.hidden = true;
   formStatus.className = "form-status";
@@ -88,7 +88,7 @@ contactForm.addEventListener("submit", async (event) => {
     });
     if (!response.ok) throw new Error("Form delivery service unavailable");
     const result = await response.json();
-    if (result.success !== true && result.success !== "true") {
+    if (result.success !== true) {
       throw new Error("Form delivery was not confirmed");
     }
     contactForm.reset();
