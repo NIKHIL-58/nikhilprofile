@@ -65,3 +65,43 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
 }, { threshold: 0.12, rootMargin: "0px 0px -30px" });
 document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
 
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+const emailDraft = document.getElementById("emailDraft");
+const submitButton = contactForm.querySelector('button[type="submit"]');
+
+contactForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const payload = Object.fromEntries(new FormData(contactForm));
+  payload._replyto = payload.email;
+  submitButton.disabled = true;
+  emailDraft.hidden = true;
+  formStatus.className = "form-status";
+  formStatus.textContent = "Sending your message…";
+
+  try {
+    const response = await fetch(contactForm.action, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!response.ok) throw new Error("Form delivery service unavailable");
+    const result = await response.json();
+    if (result.success !== true && result.success !== "true") {
+      throw new Error("Form delivery was not confirmed");
+    }
+    contactForm.reset();
+    formStatus.className = "form-status success";
+    formStatus.textContent = "Thanks. Your message was submitted.";
+  } catch {
+    const body = `Name: ${payload.name}\nEmail: ${payload.email}\n\n${payload.message}`;
+    emailDraft.href = `mailto:nikhildubey183@gmail.com?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(body)}`;
+    emailDraft.hidden = false;
+    formStatus.className = "form-status error";
+    formStatus.textContent = "Delivery could not be confirmed. Your message is still here, and you can open it in your email app.";
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+

@@ -104,3 +104,11 @@ html[data-theme="light"]{--bg:#f7f9fc;--bg-elevated:#fff;--bg-soft:#eef3f8;--sur
   padding-top: 24px;
   align-self: flex-start;
 }
+
+#emailDraft[hidden] {
+  display: none;
+}
+
+#emailDraft {
+  color: #70e1c2;
+}
