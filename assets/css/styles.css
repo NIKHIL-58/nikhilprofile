@@ -92,13 +92,10 @@ h1 span { color:#6891ff }
 @keyframes compress { 50% { transform:translateY(var(--travel)) } }
 @keyframes transmit { to { stroke-dashoffset:-120 } }
 @keyframes illuminate { 0%,42%,100% { opacity:0 } 20% { opacity:1 } }
-.motion-toggle { position:absolute; bottom:9%; right:6%; width:42px; height:42px; border-radius:50%; border:1px solid var(--edge); color:var(--body); background:var(--panel); pointer-events:auto }
-.motion-toggle:not([hidden]) { display:grid; place-items:center }
-.motion-toggle:hover { border-color:var(--blue); color:var(--blue) }
+.motion-toggle { position:absolute; width:min(76%,410px); aspect-ratio:4/5; pointer-events:auto }
 .hero-art.is-paused :is(.processor,.processor *) { animation-play-state:paused }
-.hero-art:not(.is-paused) .motion-toggle path:last-child,.hero-art.is-paused .motion-toggle path:first-child { display:none }
 @media (prefers-reduced-motion:reduce), print {
-  .motion-toggle:not([hidden]),.signals,.node-lights { display:none }
+  .motion-toggle,.signals,.node-lights { display:none }
 }
 .stack-strip { background:var(--tint); border-block:1px solid var(--line) }
 .stack { gap:20px; padding:32px 0; color:var(--body); font:600 clamp(1rem,1.47vw,1.3rem)/1.2 var(--heading); letter-spacing:-.04em }
@@ -206,6 +203,7 @@ button:disabled { opacity:.65; cursor:wait }
   .hero-copy { padding:46px 0 0 }
   .hero-art { padding:26px 0 32px }
   .processor { width:min(81vw,370px) }
+  .motion-toggle { width:min(62vw,282px) }
   h1 { font-size:clamp(3rem,12vw,5rem); margin-top:20px }
   .role { font-size:clamp(1.55rem,6.45vw,2.2rem) }
   .hero-summary { margin:18px 0 24px; font-size:1.035rem }
