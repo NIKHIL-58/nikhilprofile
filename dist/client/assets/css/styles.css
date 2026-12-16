@@ -69,7 +69,37 @@ h1 span { color:#6891ff }
 .social-links img,.text-link img,.stack img { filter:var(--logo); width:19px; opacity:.88 }
 .hero-art { position:relative; display:grid; place-items:center; padding-block:26px; pointer-events:none }
 .hero-art::before { content:""; position:absolute; inset:-5% -15%; background:radial-gradient(ellipse,#436bff26,transparent 67%) }
-.hero-art img { position:relative; width:min(100%,540px); height:auto; filter:drop-shadow(0 18px 24px #080b1226) }
+.processor { position:relative; width:min(100%,540px); aspect-ratio:1; overflow:visible; animation:levitate 5s ease-in-out infinite }
+.processor-bus { --travel:25px }
+.processor-compute { --travel:54px }
+.processor-bus,.processor-compute { animation:compress 5s ease-in-out infinite }
+.signals { fill:none; stroke:#f1ffff; stroke-width:5; stroke-linecap:round; filter:drop-shadow(0 0 6px #54f5ff) }
+.signals path { stroke-dasharray:8 112; animation:transmit 2.4s linear infinite }
+.signals path:nth-child(2) { animation-delay:-1.2s }
+.signals path:nth-child(3) { animation-delay:-.6s }
+.signals path:nth-child(4) { animation-delay:-1.8s }
+.uplink path { stroke-width:9; animation-duration:1.2s }
+.uplink path:nth-child(2) { animation-delay:-.6s }
+.node-lights circle { animation:illuminate 2.4s ease-in-out infinite }
+.node-lights circle:nth-child(2) { animation-delay:-1.9s }
+.node-lights circle:nth-child(3) { animation-delay:-1.4s }
+.node-lights circle:nth-child(4) { animation-delay:-.9s }
+.node-lights circle:nth-child(5) { animation-delay:-.4s }
+@keyframes levitate {
+  0%,100% { transform:translateY(-3%) rotate(-1deg) }
+  50% { transform:translateY(.5%) rotate(1deg) }
+}
+@keyframes compress { 50% { transform:translateY(var(--travel)) } }
+@keyframes transmit { to { stroke-dashoffset:-120 } }
+@keyframes illuminate { 0%,42%,100% { opacity:0 } 20% { opacity:1 } }
+.motion-toggle { position:absolute; bottom:9%; right:6%; width:42px; height:42px; border-radius:50%; border:1px solid var(--edge); color:var(--body); background:var(--panel); pointer-events:auto }
+.motion-toggle:not([hidden]) { display:grid; place-items:center }
+.motion-toggle:hover { border-color:var(--blue); color:var(--blue) }
+.hero-art.is-paused :is(.processor,.processor *) { animation-play-state:paused }
+.hero-art:not(.is-paused) .motion-toggle path:last-child,.hero-art.is-paused .motion-toggle path:first-child { display:none }
+@media (prefers-reduced-motion:reduce), print {
+  .motion-toggle:not([hidden]),.signals,.node-lights { display:none }
+}
 .stack-strip { background:var(--tint); border-block:1px solid var(--line) }
 .stack { gap:20px; padding:32px 0; color:var(--body); font:600 clamp(1rem,1.47vw,1.3rem)/1.2 var(--heading); letter-spacing:-.04em }
 .stack span { gap:10px }
@@ -175,7 +205,7 @@ button:disabled { opacity:.65; cursor:wait }
   .hero-grid { gap:0 }
   .hero-copy { padding:46px 0 0 }
   .hero-art { padding:26px 0 32px }
-  .hero-art img { width:min(81vw,370px) }
+  .processor { width:min(81vw,370px) }
   h1 { font-size:clamp(3rem,12vw,5rem); margin-top:20px }
   .role { font-size:clamp(1.55rem,6.45vw,2.2rem) }
   .hero-summary { margin:18px 0 24px; font-size:1.035rem }

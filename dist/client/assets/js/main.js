@@ -18,6 +18,15 @@ function syncThemeIcon() {
 
 syncThemeIcon();
 
+const motionToggle = document.querySelector(".motion-toggle");
+motionToggle.hidden = false;
+motionToggle.addEventListener("click", () => {
+  const paused = motionToggle.closest(".hero-art").classList.toggle("is-paused");
+  const label = paused ? "Play animation" : "Pause animation";
+  motionToggle.setAttribute("aria-label", label);
+  motionToggle.title = label;
+});
+
 themeToggle.addEventListener("click", () => {
   const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
   root.dataset.theme = nextTheme;

@@ -67,8 +67,54 @@
             <a href="https://huggingface.co/nikhildsst" target="_blank" rel="noreferrer"><img src="assets/img/icons/huggingface.svg" alt="">Hugging Face</a>
           </div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <img src="assets/img/ai-stack.webp" alt="" width="1254" height="1254" fetchpriority="high">
+        <div class="hero-art">
+          <svg class="processor" viewBox="0 0 1254 1254" aria-hidden="true">
+            <defs>
+              <image id="processor-art" href="assets/img/ai-stack.webp" width="1254" height="1254"/>
+              <!-- The masks overlap under each front edge so the layers can compress without gaps. -->
+              <clipPath id="compute-mask"><path d="M0 0H1254V455H912L664 577Q628 593 589 577L341 455H0Z"/></clipPath>
+              <clipPath id="bus-mask"><path d="M0 445H341L589 567Q628 583 664 567L912 445H1254V706H942L661 846Q628 860 594 846L307 706H0Z"/></clipPath>
+              <clipPath id="server-mask"><path d="M0 696H307L594 836Q628 850 661 836L942 696H1254V1254H0Z"/></clipPath>
+              <radialGradient id="node-light">
+                <stop stop-color="white"/><stop offset=".3" stop-color="#a7faff" stop-opacity=".85"/>
+                <stop offset="1" stop-color="#00aeff" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <g clip-path="url(#server-mask)">
+              <use href="#processor-art"/>
+              <g class="signals uplink">
+                <path d="M367 817V730 M615 922V845 M690 898V831"/>
+                <path d="M566 900V827 M640 922V845 M879 816V731"/>
+              </g>
+            </g>
+            <g class="processor-bus" clip-path="url(#bus-mask)">
+              <use href="#processor-art"/>
+              <g class="signals uplink">
+                <path d="M543 621V551 M627 654V578 M669 604V570"/>
+                <path d="M598 636V573 M656 636V573 M708 621V551"/>
+              </g>
+            </g>
+            <g class="processor-compute" clip-path="url(#compute-mask)">
+              <use href="#processor-art"/>
+              <g class="signals">
+                <path pathLength="100" d="M395 263 510 225 632 248 759 228 875 272"/>
+                <path pathLength="100" d="M395 306 510 278 632 189 759 340 875 310"/>
+                <path pathLength="100" d="M395 263 510 337 632 374 759 281 875 272"/>
+                <path pathLength="100" d="M395 306 510 225 632 310 759 228 875 310"/>
+              </g>
+              <g class="node-lights" fill="url(#node-light)">
+                <circle cx="395" cy="263" r="46"/><circle cx="510" cy="337" r="45"/>
+                <circle cx="632" cy="248" r="58"/><circle cx="759" cy="340" r="46"/>
+                <circle cx="875" cy="272" r="43"/>
+              </g>
+            </g>
+          </svg>
+          <button class="motion-toggle" type="button" aria-label="Pause animation" title="Pause animation" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5v14M16 5v14" stroke-width="3"/>
+              <path d="M7 5v14l11-7z" fill="currentColor"/>
+            </svg>
+          </button>
         </div>
       </div>
     </section>
